@@ -107,8 +107,5 @@ createGame(isOnTurn, 2);
 createGame(isOnTurn, 4); // O
 createGame(isOnTurn, 1);
 createGame(isOnTurn, 5); // O
-createGame(isOnTurn, 0);
-createGame(isOnTurn, 6); // O
-createGame(isOnTurn, 7);
 
 console.log(gameState);
