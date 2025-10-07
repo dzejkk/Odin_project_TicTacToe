@@ -1,5 +1,6 @@
 // State
 let isOnTurn = true;
+let gameIsActive = true;
 
 // Possible winning choices
 let winningOptions = [
@@ -31,7 +32,11 @@ function createPlayer(name, symbol) {
   let playerName = name;
   let playerSymbol = symbol;
   const playerTurn = (turnPosition) => {
-    if (gameBoard[turnPosition] === "") {
+    if (
+      turnPosition >= 0 &&
+      turnPosition < gameBoard.length &&
+      gameBoard[turnPosition] === ""
+    ) {
       gameBoard[turnPosition] = playerSymbol;
       return true; // Move successful
     }
@@ -50,24 +55,46 @@ gameState.scores[playerTwo.playerName] = 0;
 gameState.positions[playerOne.playerName] = [];
 gameState.positions[playerTwo.playerName] = [];
 
+////////////////CHECK FOR WIN/////////////////////////////////////////////
+
+function checkWinner(playerName) {
+  const playerPositions = gameState.positions[playerName];
+  return winningOptions.some((option) =>
+    option.every((pos) => playerPositions.includes(pos))
+  );
+}
+
 ////////////////////////////////GAME//////////////////////////////////////
 function createGame(turn, position) {
   let firstPlayerOnTurn = turn;
   let positionOnBoard = position;
 
+  if (!gameIsActive) {
+    console.log("Game is over");
+    return;
+  }
+
   if (firstPlayerOnTurn) {
     if (playerOne.playerTurn(positionOnBoard)) {
-      gameScore[playerOne.playerName] =
-        (gameScore[playerOne.playerName] || 0) + 1;
+      gameState.scores[playerOne.playerName] += 1;
+      gameState.positions[playerOne.playerName].push(positionOnBoard);
       isOnTurn = false;
+      if (checkWinner(playerOne.playerName)) {
+        console.log("player one wins");
+        gameIsActive = !gameIsActive;
+      }
     } else {
       console.log("Position already taken!");
     }
   } else {
     if (playerTwo.playerTurn(positionOnBoard)) {
-      gameScore[playerTwo.playerName] =
-        (gameScore[playerTwo.playerName] || 0) + 1;
+      gameState.scores[playerTwo.playerName] += 1;
+      gameState.positions[playerTwo.playerName].push(positionOnBoard);
       isOnTurn = true;
+      if (checkWinner(playerTwo.playerName)) {
+        console.log("player two wins");
+        gameIsActive = !gameIsActive;
+      }
     } else {
       console.log("Position already taken!");
     }
@@ -75,12 +102,13 @@ function createGame(turn, position) {
 }
 
 // Simulate game moves
-// createGame(isOnTurn, 2); // Jakub (O) at position 2
-// createGame(isOnTurn, 3); // Jozef (X) at position 3
-// createGame(isOnTurn, 6); // Jakub (O) at position 6
-// createGame(isOnTurn, 1); // Jozef (X) at position 1
-
-// console.log(gameBoard);
-// console.log(gameScore);
+createGame(isOnTurn, 3); // O
+createGame(isOnTurn, 2);
+createGame(isOnTurn, 4); // O
+createGame(isOnTurn, 1);
+createGame(isOnTurn, 5); // O
+createGame(isOnTurn, 0);
+createGame(isOnTurn, 6); // O
+createGame(isOnTurn, 7);
 
 console.log(gameState);
