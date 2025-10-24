@@ -51,7 +51,7 @@ console.log(gameState.players.O.name);  // "Bob" - modified!
 
 ## You need deep copy for complex data objects
 
-
+****
 ```
 // Option 1: JSON (works for simple data)
 function getState() {

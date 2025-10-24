@@ -79,4 +79,6 @@ game.makeMove(0);
 game.makeMove(2);
 game.makeMove(8);
 
-console.log(game.getState());
+let test = game.getState();
+
+test;
